@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 Shift4 Dine Partner Webinar Series</title>
+  <style>
+    :root {
+      --primary: #000000;
+      --accent: #0057E7;
+      --accent-hover: #0044B8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --badge-soon: #f3f4f6;
+      --badge-soon-text: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 2.25rem 5%;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .header-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-text p {
+      color: #d1d5db;
+      font-size: 1.05rem;
+      max-width: 660px;
+    }
+
+    .logo-container {
+      flex-shrink: 0;
+      background-color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .logo-text {
+      color: #000000;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 5%;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .table-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      margin-bottom: 4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 650px;
+    }
+
+    thead {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    th {
+      padding: 0.9rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .td-month {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .td-date {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .td-session a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .td-session a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .reg-btn {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.825rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .reg-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .reg-soon {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--badge-soon);
+      color: var(--badge-soon-text);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .agenda-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .agenda-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .agenda-date-pill {
+      background-color: #eff6ff;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .agenda-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .agenda-hook {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      font-size: 1.02rem;
+    }
+
+    .agenda-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 700px) {
+      .header-container {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="header-text">
+        <h1>2027 Shift4 Dine Partner Webinar Series</h1>
+        <p>Join us on the second Wednesday of every month for exclusive product previews, hospitality growth strategies, and live Q&amp;A designed to help our partners win more deals and delight restaurants.</p>
+      </div>
+      
+      <div class="logo-container" aria-label="Shift4 Dine Logo">
+        <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#0057E7" stroke-width="8"/>
+          <path d="M57 22 L28 60 L57 60 L57 78 L66 78 L66 60 L74 60 L74 52 L66 52 L66 22 Z M57 35 L57 52 L42 52 Z" fill="#000000"/>
+        </svg>
+        <div class="logo-text">SHIFT4 <span>DINE</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">2027 Meeting Calendar Summary</h2>
+      <p class="section-subtitle">All sessions take place on the <strong>2nd Wednesday of every month</strong>. Click a session title to view proposed content, or register directly below.</p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Meeting Date (2nd Wednesday)</th>
+              <th>Webinar Session</th>
+              <th>Registration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-month">January</td>
+              <td class="td-date">Wednesday, Jan 13, 2027</td>
+              <td class="td-session"><a href="#jan">Shift4 Dine partner Webinar - January</a></td>
+              <td><a href="#YOUR-REGISTRATION-LINK-HERE" target="_blank" class="reg-btn">Register Now &rarr;</a></td>
+            </tr>
+            <tr>
+              <td class="td-month">February</td>
+              <td class="td-date">Wednesday, Feb 10, 2027</td>
+              <td class="td-session"><a href="#feb">Shift4 Dine partner Webinar - February</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">March</td>
+              <td class="td-date">Wednesday, Mar 10, 2027</td>
+              <td class="td-session"><a href="#mar">Shift4 Dine partner Webinar - March</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">April</td>
+              <td class="td-date">Wednesday, Apr 14, 2027</td>
+              <td class="td-session"><a href="#apr">Shift4 Dine partner Webinar - April</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">May</td>
+              <td class="td-date">Wednesday, May 12, 2027</td>
+              <td class="td-session"><a href="#may">Shift4 Dine partner Webinar - May</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">June</td>
+              <td class="td-date">Wednesday, Jun 9, 2027</td>
+              <td class="td-session"><a href="#jun">Shift4 Dine partner Webinar - June</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">July</td>
+              <td class="td-date">Wednesday, Jul 14, 2027</td>
+              <td class="td-session"><a href="#jul">Shift4 Dine partner Webinar - July</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">August</td>
+              <td class="td-date">Wednesday, Aug 11, 2027</td>
+              <td class="td-session"><a href="#aug">Shift4 Dine partner Webinar - August</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">September</td>
+              <td class="td-date">Wednesday, Sep 8, 2027</td>
+              <td class="td-session"><a href="#sep">Shift4 Dine partner Webinar - September</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">October</td>
+              <td class="td-date">Wednesday, Oct 13, 2027</td>
+              <td class="td-session"><a href="#oct">Shift4 Dine partner Webinar - October</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">November</td>
+              <td class="td-date">Wednesday, Nov 10, 2027</td>
+              <td class="td-session"><a href="#nov">Shift4 Dine partner Webinar - November</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+            <tr>
+              <td class="td-month">December</td>
+              <td class="td-date">Wednesday, Dec 8, 2027</td>
+              <td class="td-session"><a href="#dec">Shift4 Dine partner Webinar - December</a></td>
+              <td><span class="reg-soon">Registration Opening Soon</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">2027 Proposed Content &amp; Session Topics</h2>
+      <p class="section-subtitle">Explore what we have planned for each monthly session. Topics are updated regularly based on partner feedback and new feature launches.</p>
+
+      <div class="agenda-list">
+        
+        <article class="agenda-item" id="jan">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - January</h3>
+            <span class="agenda-date-pill">January 13, 2027</span>
+          </div>
+          <div class="agenda-hook">2027 Vision Kickoff: Winning the New Year Restaurant Upgrade Cycle</div>
+          <p class="agenda-desc">Start the year strong with an inside look at the 2027 Shift4 Dine product roadmap, new partner incentives, and top talking points for pitching legacy POS replacements in Q1.</p>
+        </article>
+
+        <article class="agenda-item" id="feb">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - February</h3>
+            <span class="agenda-date-pill">February 10, 2027</span>
+          </div>
+          <div class="agenda-hook">Tableside Speed &amp; Pay-at-the-Table: Turning Tables Faster During Peak Rush</div>
+          <p class="agenda-desc">Learn how handheld ordering and instant QR/tap-to-pay workflows boost server tips, slash ticket times, and increase restaurant revenue without adding front-of-house staff.</p>
+        </article>
+
+        <article class="agenda-item" id="mar">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - March</h3>
+            <span class="agenda-date-pill">March 10, 2027</span>
+          </div>
+          <div class="agenda-hook">Mastering the Kitchen: KDS Optimization &amp; Back-of-House Automation</div>
+          <p class="agenda-desc">A deep dive into Kitchen Display System (KDS) routing, prep-time pacing, and inventory sync—showing partners how to solve a restaurant's biggest operational headaches.</p>
+        </article>
+
+        <article class="agenda-item" id="apr">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - April</h3>
+            <span class="agenda-date-pill">April 14, 2027</span>
+          </div>
+          <div class="agenda-hook">Commission-Free Online Ordering &amp; Digital Takeout Playbook</div>
+          <p class="agenda-desc">Help restaurants reclaim their margins from third-party delivery apps. We'll walk through branded online ordering, curbside pickup flows, and direct delivery integrations.</p>
+        </article>
+
+        <article class="agenda-item" id="may">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - May</h3>
+            <span class="agenda-date-pill">May 12, 2027</span>
+          </div>
+          <div class="agenda-hook">Patio &amp; Summer Rush Readiness: Bulletproof Wi-Fi, Offline Mode &amp; Hardware</div>
+          <p class="agenda-desc">Prepare your hospitality merchants for high-volume summer patios and outdoor bars with best practices on ruggedized handhelds, network setup, and zero-downtime offline processing.</p>
+        </article>
+
+        <article class="agenda-item" id="jun">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - June</h3>
+            <span class="agenda-date-pill">June 9, 2027</span>
+          </div>
+          <div class="agenda-hook">Mid-Year Product Showcase: What's New &amp; What's Next in Shift4 Dine</div>
+          <p class="agenda-desc">Live demo session highlighting every feature released in the first half of 2027, complete with competitive battlecards to help you win head-to-head demos.</p>
+        </article>
+
+        <article class="agenda-item" id="jul">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - July</h3>
+            <span class="agenda-date-pill">July 14, 2027</span>
+          </div>
+          <div class="agenda-hook">Turning First-Time Diners into Regulars: Loyalty, Gift Cards &amp; CRM</div>
+          <p class="agenda-desc">Discover how built-in guest engagement tools, automated SMS/email campaigns, and digital gift cards create recurring revenue streams for merchants and stickier accounts for partners.</p>
+        </article>
+
+        <article class="agenda-item" id="aug">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - August</h3>
+            <span class="agenda-date-pill">August 11, 2027</span>
+          </div>
+          <div class="agenda-hook">Scaling Multi-Location Groups: Enterprise Menu &amp; Reporting Control</div>
+          <p class="agenda-desc">Ready to land larger regional restaurant groups? Learn how centralized menu management, multi-store tax rules, and consolidated analytics close higher-volume deals.</p>
+        </article>
+
+        <article class="agenda-item" id="sep">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - September</h3>
+            <span class="agenda-date-pill">September 8, 2027</span>
+          </div>
+          <div class="agenda-hook">The Seamless Switch: Zero-Stress Onboarding &amp; Menu Migration Secrets</div>
+          <p class="agenda-desc">Eliminate merchant fear of switching POS systems. Our onboarding specialists share proven checklists for rapid menu builds, staff training, and flawless go-live days.</p>
+        </article>
+
+        <article class="agenda-item" id="oct">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - October</h3>
+            <span class="agenda-date-pill">October 13, 2027</span>
+          </div>
+          <div class="agenda-hook">Holiday &amp; Q4 Surge Prep: Catering, Large Parties &amp; Gift Card Promos</div>
+          <p class="agenda-desc">Equip your merchants to maximize their most profitable quarter with catering deposits, split-check mastery, and holiday gift card campaigns.</p>
+        </article>
+
+        <article class="agenda-item" id="nov">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - November</h3>
+            <span class="agenda-date-pill">November 10, 2027</span>
+          </div>
+          <div class="agenda-hook">Data-Driven Restaurants: Using Analytics to Cut Food &amp; Labor Costs</div>
+          <p class="agenda-desc">Show owners how to turn POS data into profit—covering real-time labor-to-sales ratios, menu engineering reports, and automated accounting exports.</p>
+        </article>
+
+        <article class="agenda-item" id="dec">
+          <div class="agenda-header">
+            <h3 class="agenda-title">Shift4 Dine partner Webinar - December</h3>
+            <span class="agenda-date-pill">December 8, 2027</span>
+          </div>
+          <div class="agenda-hook">2027 Partner Wrapped: Top Wins, Success Stories &amp; 2028 Sneak Peek</div>
+          <p class="agenda-desc">Celebrate our top-performing partners of 2027, break down real-world merchant case studies, and get an early preview of what's coming in 2028.</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 Shift4 Dine Partner Program &bull; Schedule and proposed topics subject to updates.
+  </footer>
+
+</body>
+</html>
